@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Suitcase Showdown – Hearts Edition</title>
+<link href="https://fonts.googleapis.com/css2?family=Rozha+One&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--g:#f5c542;--m:#5a0f26;--d:#1a0610;--r:#e63946;--ok:#2ecc71}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0,#7a1535,var(--d) 70%) fixed;color:#fff;font-family:Poppins,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Rozha One',Georgia,serif;margin:.3em 0;font-weight:400;color:var(--g)}
+button,select,input,textarea{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--g);background:#2b0a18;color:#fff;margin:2px}
+button{background:var(--g);color:#000;font-weight:600;cursor:pointer}button:disabled{opacity:.4}button.on{outline:3px solid #fff}button.bad{background:var(--r);color:#fff}
+.bn{width:100%;max-height:20vh;object-fit:contain;display:block;background:#000}
+.tb{display:flex;gap:12px;align-items:center;flex-wrap:wrap;padding:6px 12px;background:#0008;border-bottom:2px solid var(--g)}
+.of{background:var(--r);padding:2px 10px;border-radius:12px}
+.pn{background:#0006;border:1px solid var(--g);border-radius:12px;padding:12px;margin:10px}
+.bd{display:grid;grid-template-columns:repeat(4,1fr);gap:10px 8px;padding-top:8px}
+.c{position:relative;aspect-ratio:4/3;background:linear-gradient(#c47a22,#7a4510);border:2px solid var(--g);border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;transition:.4s;font-size:clamp(11px,1.3vw,18px);line-height:1.1}
+.c::before{content:'';position:absolute;top:-8px;width:32%;height:8px;border:2px solid var(--g);border-bottom:0;border-radius:6px 6px 0 0}
+.c b{font-size:1.6em}.c i{font-style:normal;font-size:.95em;font-weight:600;white-space:nowrap;letter-spacing:-.02em}
+.c[data-a]:not([data-a=""]){cursor:pointer}.c[data-a]:not([data-a=""]):hover{filter:brightness(1.3)}
+.c.mine{background:linear-gradient(#ffe27a,#b8860b);color:#000;transform:translateY(-8px) scale(1.06);box-shadow:0 10px 16px #000}
+.c.op{background:#222;border-color:#555;color:#bbb;filter:grayscale(1);transform:scale(.92)}
+.c.op.hh{filter:none;background:linear-gradient(#5a0f26,#2b0a18);border-color:var(--r);color:#fff}
+.c.rv{opacity:.7}
+.c.xx{background:#1d1d1d;border-color:#666;color:#777}.c.xx::after{content:'✖';position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:2.8em;color:var(--r);text-shadow:0 0 8px #000;animation:xin .7s}
+@keyframes xin{from{transform:scale(3.5);opacity:0}}
+.c.nw{animation:nwd 1.6s}@keyframes nwd{0%{transform:translateY(-70px) scale(0);opacity:0}70%{transform:scale(1.2)}}
+.c.pop{animation:pop 1.2s}.c.sel{outline:4px solid var(--r)}.c.elig{outline:4px solid var(--ok);animation:pl 1s infinite}
+@keyframes pop{0%{transform:rotateY(0) scale(1.4)}50%{transform:rotateY(180deg) scale(1.6)}100%{transform:scale(.92)}}@keyframes pl{50%{outline-color:transparent}}
+.tc{background:#0005;border:1px solid #f5c54066;border-radius:10px;padding:8px}.tc h3{font-size:1.05em;display:flex;justify-content:space-between;gap:6px}.tc h3 small{font:600 .7em Poppins;color:#fff}
+.tc.act{border:3px solid var(--g);box-shadow:0 0 30px var(--g)}
+.sg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px}.sg .act{grid-column:span 2;grid-row:span 2}
+.sl{display:grid;grid-template-columns:1fr 210px}
+.lad div{display:flex;justify-content:space-between;padding:4px 10px;background:var(--m);border-left:5px solid var(--g);margin:3px 0;font-weight:600}.lad .x{text-decoration:line-through;opacity:.35;border-color:#666}
+.hs{display:flex;justify-content:center;gap:6px;font-size:1.6em;padding:4px;background:var(--m);border-left:5px solid var(--g);margin:3px 0}
+.hf{color:var(--r);text-shadow:0 0 10px var(--r);animation:hb 1.2s infinite}.he{color:#e6394699}@keyframes hb{50%{transform:scale(1.2)}}
+.tv{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px}.own{display:flex;gap:8px}.own>div:first-child{flex:1}.own .lw{width:150px;font-size:.8em}
+.opp{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;align-content:start}.opp .c{font-size:10px}.opp .c i{font-size:.9em}
+.ov{position:fixed;inset:0;background:#000d;display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:9;text-align:center;padding:20px}
+.ov h1{font-size:clamp(40px,10vw,120px);animation:zm .6s}.ov.bad h1{color:var(--r);animation:zm .6s,sh .5s .6s}
+@keyframes zm{from{transform:scale(0)}}@keyframes sh{25%{transform:translateX(-20px)}75%{transform:translateX(20px)}}
+.fh{font-size:30vmin;animation:fly 3.2s forwards}@keyframes fly{0%{transform:scale(0)}25%{transform:scale(1)}55%{transform:scale(1.15)}100%{transform:translate(35vw,-42vh) scale(.1);opacity:.3}}
+.cf{position:fixed;top:-20px;font-size:28px;animation:fall 3s linear forwards;z-index:10}@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--r);padding:10px 20px;border-radius:20px;z-index:20}
+.card{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;background:#0008;border:1px solid var(--g);border-radius:8px;padding:8px;margin:6px 0}
+@media(max-width:800px){.tv,.sl{grid-template-columns:1fr}.own{flex-direction:column}.own .lw{width:auto}.c{font-size:11px}}
+.ov.fl{animation:bg 1s infinite}.ov.fl h1{animation:zm .6s,bl .8s infinite}@keyframes bg{50%{background:#7a1535f2}}@keyframes bl{50%{opacity:.25;transform:scale(1.08)}}
+</style></head><body><div id="app"></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
+<script>
+// ===== PASTE YOUR FIREBASE CONFIG HERE (same values as the first game) =====
+const FB={apiKey:"PASTE",authDomain:"PASTE",projectId:"PASTE",appId:"PASTE"};
+firebase.initializeApp(FB);
+// NOTE: uses its own documents (suitcase2/...) so it never clashes with the original game
+const db=firebase.firestore(),pub=db.doc('suitcase2/pub'),sec=db.doc('suitcase2/sec'),DEL=()=>firebase.firestore.FieldValue.delete();
+let P={phase:'lobby'},S={lay:{},log:[]},role=(location.hash||'').slice(1),me=sessionStorage.me===undefined?undefined:+sessionStorage.me,sel=[],selT=0,seen=0,hseen=0,lob=0,sndOn=1,pg=0,ac,key='',offK=null,xg={};
+const A=document.getElementById('app'),$=i=>document.getElementById(i),fmt=n=>'₹'+(+n).toLocaleString('en-IN'),fc=n=>'₹'+(n>=1e7?+(n/1e7).toFixed(2)+'Cr':n>=1e5?+(n/1e5).toFixed(2)+'L':n>=1e3?+(n/1e3).toFixed(1)+'K':n),wait=ms=>new Promise(r=>setTimeout(r,ms));
+const up=o=>pub.update(o),lg=(t,a,d)=>sec.update({log:firebase.firestore.FieldValue.arrayUnion([Date.now(),t,a,d].join('|'))}).catch(()=>{});
+const toast=m=>{let d=document.createElement('div');d.className='ts';d.textContent=m;document.body.append(d);setTimeout(()=>d.remove(),2800)};
+const sh=a=>{for(let i=a.length;i>1;){let j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+// ---- sound: uses sounds/drum, case, amount, win, lose, ring, deal, nodeal (.mp3) if present, else synthesised ----
+const tone=(f,t,d,ty='sine')=>{ac=ac||new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)};
+const sw2=(a,b,t,d,ty='triangle')=>{ac=ac||new AudioContext();let o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+t;o.type=ty;o.frequency.setValueAtTime(a,n);o.frequency.exponentialRampToValueAtTime(b,n+d);g.gain.setValueAtTime(.2,n);g.gain.exponentialRampToValueAtTime(.001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)};
+const SY={drum:()=>{for(let i=0;i<14;i++)tone(120,i*.1,.08,'square')},win:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.12,.3)),lose:()=>[400,300,200].forEach((f,i)=>tone(f,i*.2,.4,'sawtooth')),
+case:()=>{tone(900,0,.04,'square');tone(600,.06,.04,'square');sw2(200,700,.12,.4)},amount:()=>{tone(880,0,.5);tone(1320,.12,.6);tone(1760,.25,.5)},
+ring:()=>[0,.5,1,1.5].forEach(t=>{tone(440,t,.4);tone(480,t,.4)}),deal:()=>{[523,659,784,1047,1319].forEach((f,i)=>tone(f,i*.1,.35));tone(2093,.6,.6)},nodeal:()=>{tone(150,0,.6,'sawtooth');tone(110,0,.6,'square')}};
+const snd=k=>{if(!sndOn)return;new Audio('sounds/'+k+'.mp3').play().catch(()=>SY[k]&&SY[k]())};
+// ---- helpers ----  (opened[team][n]: rupees, or -1 = heart.  rv = revealed AFTER the game, never counted)
+const left=i=>{let a=[...(P.amts||[])];Object.values(((P.opened||{})[i])||{}).forEach(v=>{let k=a.indexOf(v);if(k>=0)a.splice(k,1)});return a};
+const nOp=i=>Object.keys(((P.opened||{})[i])||{}).length,hOp=i=>Object.values(((P.opened||{})[i])||{}).filter(v=>v==-1).length;
+const hrt=i=>((P.mine||{})[i]!==undefined?1:0)+hOp(i);   // filled hearts: 1 bonus + opened hearts
+const hl=i=>3-hOp(i);                                      // heart suitcases still unopened
+const evx=i=>{let u=13-nOp(i),r=Math.max(0,P.tot-nOp(i));return u>0?r*hl(i)/u:0};  // expected extra hearts still to come
+const lad=i=>{let r=i>=0?left(i):[...(P.amts||[])],f=i>=0?hrt(i):1;return '<div class="lw"><div class="hs">'+[0,1,2,3].map(k=>k<f?'<span class="hf">❤️</span>':'<span class="he">♡</span>').join('')+'</div><div class="lad">'+[...(P.amts||[])].reverse().map(a=>{let k=r.indexOf(a);if(k>=0){r.splice(k,1);return `<div>${fmt(a)}</div>`}return `<div class="x">${fmt(a)}</div>`}).join('')+'</div></div>'};
+const st=i=>{let d=(P.dealt||{})[i],f=(P.fin||{})[i],s=((P.sub||{})[i]||{}).st;return d!==undefined?'🤝 DEAL '+fmt(d):f!==undefined?`🏆 ${fmt(f.m)} × ${f.h}❤ = ${fmt(f.v)}`:s=='submitted'?'📩 awaiting host':s=='approved'?'✅ approved':P.turn==i?'🎯 playing':''};
+const cs=(i,o={})=>{let op=(P.opened||{})[i]||{},rv=(P.rv||{})[i]||{},m=(P.mine||{})[i],s=(P.sub||{})[i]||{},la=P.last||{},hn=P.hint||{},N=(P.hx||{})[i]?14:11,xs=(P.dealt||{})[i]===undefined&&P.tot&&nOp(i)>=P.tot,h='';
+for(let n=1;n<=N;n++){let c='c',t='',v=op[n]!==undefined?op[n]:rv[n];
+ if(v!==undefined){c+=' op'+(op[n]===undefined?' rv':'')+(v==-1?' hh':'');t=v==-1?'❤️':(o.mini?fc:fmt)(v);if(la.t==i&&la.no==n&&Date.now()-la.ts<4000)c+=' pop'}
+ else{if(m==n){c+=' mine';t='MY CASE'}else if(xs)c+=' xx';
+  if(o.host&&S.lay&&S.lay[i]&&S.lay[i][n-1]!==undefined){let z=S.lay[i][n-1];t=(m==n?'MINE ':'')+(z==-1?'❤️':fmt(z))}}
+ if(n>11&&hn.t==i&&Date.now()-hn.ts<6000)c+=' nw';
+ if(o.sel&&sel.includes(n))c+=' sel';
+ if(o.host&&s.st=='approved'&&op[n]===undefined&&(s.el||[]).includes(n))c+=' elig';
+ h+=`<div class="${c}" data-a="${o.a||''}" data-i="${i}" data-n="${n}"><b>${n}</b><i>${t}</i></div>`}
+return `<div class="bd">${h}</div>`};
+const hdr=()=>`${P.banner?`<img class="bn" src="${P.banner}">`:''}<div class="tb"><b>🧳 Suitcase Showdown ❤ Hearts Edition</b><span>${P.phase=='play'?`Round ${P.round}/${P.rounds} · open ${P.k}`:P.phase=='pick'?'Choose your suitcase':P.phase=='end'?'Final reveal':'Waiting'}</span>${P.offer?`<span class="of">📞 Banker → ${P.teams[P.offer.t]}: ${fmt(P.offer.amt)} ${P.offer.st=='open'?'(deciding…)':P.offer.st=='deal'?'DEAL!':'NO DEAL'}</span>`:''}<span>${navigator.onLine?'':'⚠ reconnecting…'}</span><button data-a="snd">🔊</button></div>`;
+const done=i=>{let s=(P.sub||{})[i],op=(P.opened||{})[i]||{};return !!s&&s.st=='approved'&&(s.el||[]).every(n=>op[n]!==undefined)},fin2=i=>(P.dealt||{})[i]!==undefined||done(i),roundDone=()=>P.teams.every((_,x)=>fin2(x));
+const offOv=()=>{let o=P.offer;if(!o||o.st!='open')return '';return role=='team'&&o.t==me?`<div class="ov fl"><h2>📞 The Banker calls</h2><h1>${fmt(o.amt)}</h1><p><button data-a="deal">DEAL</button> <button class="bad" data-a="nodeal">NO DEAL</button></p></div>`:role=='screen'?`<div class="ov fl"><h2>📞 Banker → ${P.teams[o.t]}</h2><h1>${fmt(o.amt)}</h1><h2>Deal or No Deal?</h2></div>`:''};
+const rain=(em,n)=>{for(let i=0;i<n;i++){let c=document.createElement('span');c.className='cf';c.textContent=em[i%em.length];c.style.left=Math.random()*100+'vw';c.style.animationDelay=Math.random()*1.5+'s';document.body.append(c);setTimeout(()=>c.remove(),5000)}};
+const fx=l=>{let ht=l.amt==-1,bad=!ht&&l.amt>=[...P.amts][5],d=document.createElement('div'),f=l.fm;d.className='ov '+(bad?'bad':'');
+ d.innerHTML=`<p>${P.teams[l.t]} · Suitcase ${l.no}${l.post?' (after the game)':''}</p>`+(ht?`<h1>❤️</h1><h2>${l.post?'A heart — not counted, the game is over':'HEART! Hearts filled: '+hrt(l.t)+' of 4'}</h2>`:`<h1>${fmt(l.amt)}</h1><h2>${l.post?'Revealed':bad?'💔 GONE! A big one is out':'🎉 Safe! A small one is gone'}</h2>`)+(f?`<h2>${fmt(f.m)} × ${f.h} ❤ = ${fmt(f.m*f.h)}</h2>${f.d>=0?`<p>Deal taken: ${fmt(f.d)}</p>`:''}`:'');
+document.body.append(d);
+if(role!='host'){snd('case');setTimeout(()=>snd('amount'),450);setTimeout(()=>snd(bad?'lose':'win'),1100)}
+if(ht)rain(['❤️','💖','💗'],40);else if(!bad)rain(['🎉','✨','🪙','🎊'],40);
+setTimeout(()=>d.remove(),f?7000:3800)};
+const hfx=()=>{let d=document.createElement('div');d.className='ov';d.innerHTML='<div class="fh">❤️</div><h2>A bonus heart joins your money tree!</h2><p>3 more suitcases are on the way…</p>';document.body.append(d);snd('win');rain(['❤️'],20);setTimeout(()=>d.remove(),3400)};
+// ---- views ----
+function render(){
+ if(P.last&&P.last.ts>seen){seen=P.last.ts;if(Date.now()-P.last.ts<6000&&!(role=='host'&&window.busy))fx(P.last)}
+ if(P.hint&&P.hint.ts>hseen){hseen=P.hint.ts;if(Date.now()-P.hint.ts<6000)hfx()}
+ let ok=P.offer?P.offer.ts+P.offer.st:'';if(offK===null)offK=ok;else if(ok!=offK){offK=ok;let o=P.offer;if(o&&(role=='screen'||(role=='team'&&o.t==me)))snd(o.st=='open'?'ring':o.st=='deal'?'deal':'nodeal')}
+ if(role=='host'){if(sessionStorage.ok!='1')return A.innerHTML=`<div class="pn"><h2>Host login</h2><input id="e" placeholder="Email"><input id="pw" type="password" placeholder="Passcode"><button data-a="login">Enter</button></div>`;
+  if(P.phase=='lobby'){if(!lob){lob=1;lobR()}else if($('pv'))$('pv').src=P.banner||''}else{lob=0;chkExp();hostR()}}
+ else if(role=='screen')screenR();else if(role=='team')teamR();
+ else A.innerHTML=`<div class="pn" style="text-align:center"><h1>🧳 Suitcase Showdown ❤</h1><p><a href="#host"><button>Host panel</button></a> <a href="#screen"><button>Projector screen</button></a> <a href="#team"><button>Team login</button></a></p></div>`}
+// After a team docks its suitcase, the host panel mixes the 3 heart suitcases into that team's board (host must keep the panel open)
+function chkExp(){(P.teams||[]).forEach((_,x)=>{let l=S.lay&&S.lay[x],n=(P.mine||{})[x];if(n!==undefined&&l&&l.length==11&&!(P.hx||{})[x]&&!xg[x]){xg[x]=1;
+ let r=sh([...l.filter((_,k)=>k!=n-1),-1,-1,-1]),a=[],j=0;for(let k=0;k<14;k++)a.push(k==n-1?l[n-1]:r[j++]);
+ sec.update({['lay.'+x]:a}).then(()=>up({['hx.'+x]:1,hint:{t:x,ts:Date.now()}})).then(()=>lg(P.teams[x],'HEARTS ADDED','docked '+n))}})}
+function lobR(){A.innerHTML=`<div class="pn"><h2>Game setup — Hearts Edition</h2><p>Team names (one per line, 4 to 10):</p><textarea id="tn" rows="6" style="width:100%"></textarea>
+<p>The 11 money amounts in ₹ (separate with spaces). They lock once the game starts:</p><input id="am" style="width:100%">
+<p>Suitcases to open in each round, decided now (e.g. <b>3 3 2 2</b> = 4 rounds, 10 opened). 13 suitcases besides the docked one, so the total can be at most 12; whatever is left stays unopened and is crossed out at the end:</p><input id="pl" style="width:100%" value="3 3 2 2">
+<p>Show banner (jpg, png, webp…): <input type="file" accept="image/*" onchange="bn(this.files[0])"></p><img id="pv" class="bn" src="${P.banner||''}" style="max-height:120px"><p><button data-a="start">Start game</button></p></div>`}
+const bn=f=>{if(!f)return;let r=new FileReader();r.onload=()=>{let im=new Image();im.onload=()=>{let c=document.createElement('canvas'),s=Math.min(1,900/im.width);c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);pub.set({banner:c.toDataURL('image/jpeg',.75)},{merge:true})};im.src=r.result};r.readAsDataURL(f)};
+function hostR(){let T=P.teams,sub=P.sub||{},mine=P.mine||{},i=selT<T.length?selT:0,allP=T.every((_,x)=>mine[x]!==undefined&&(P.hx||{})[x]),o=P.offer,rd=roundDone(),pend=T.filter((_,x)=>!fin2(x)).join(', '),dl=(P.dealt||{})[i]!==undefined,r=Math.max(0,P.tot-nOp(i));
+ A.innerHTML=hdr()+`<div class="pn"><b>Turn order (tap to give a team the turn):</b><br>${T.map((n,x)=>`<button class="${P.turn==x?'on':''}" data-a="turn" data-i="${x}">${n} ${(P.dealt||{})[x]!==undefined?'🤝':(P.fin||{})[x]?'🏆':sub[x]?(sub[x].st=='approved'?'✅':'📩'):mine[x]!==undefined?'🧳':''}</button>`).join('')}<br>
+${P.phase=='pick'?`<button data-a="nr" ${allP?'':'disabled'}>Start Round 1</button>`:P.phase=='play'?`<button data-a="nr" ${P.round>=P.rounds&&!rd?'disabled':''}>${P.round>=P.rounds?'Go to final reveal':'Next round ▶'}</button>${P.round>=P.rounds&&!rd?`<br>⏳ Final reveal unlocks after every active team finishes: ${pend}`:''}`:''}
+${P.phase=='pick'||P.phase=='play'?`<button class="bad" data-a="endg">⛔ End game now</button>`:''}<br><small>Plan: ${P.plan.join(' + ')} = ${P.tot} suitcases opened per team, ${13-P.tot} left unopened.</small></div>
+${T.map((n,x)=>sub[x]&&sub[x].st=='submitted'?`<div class="card"><span>📩 <b>${n}</b> opens #${sub[x].el.join(', #')||'—'}</span><span><button data-a="ap" data-i="${x}">Approve…</button><button class="bad" data-a="rt" data-i="${x}">Return for changes</button></span></div>`:'').join('')}
+<div class="pn"><h3>Reveal board (your eyes only)</h3><select onchange="selT=+this.value;render()">${T.map((n,x)=>`<option value="${x}" ${x==i?'selected':''}>${n}</option>`)}</select>
+<span> Green outline = approved, tap to open. Anything else stays locked. ❤ = heart suitcase.</span>${cs(i,{host:1,a:'hr'})}${(dl||P.phase=='end')&&mine[i]!==undefined&&!(P.fin||{})[i]?`<button data-a="rem" data-i="${i}">🎬 Reveal remaining suitcases for ${T[i]}</button>`:''}</div>
+<div class="pn"><h3>Banker for ${T[i]}</h3>Remaining money: ${left(i).map(fmt).join(' · ')}<br>Hidden hearts still unopened: ${hl(i)} · Suitcases still to be opened: ${r} · Hearts already filled (not in the offer): ${hrt(i)}<br>Offer ₹ <input id="of" type="number" value="${window.off||''}" oninput="off=this.value"> <button data-a="sug" data-i="${i}">Suggest offer</button> <button data-a="offer" data-i="${i}">Send offer</button> ${o?`<button class="bad" data-a="clr">Clear offer</button>`:''}</div>
+<div class="pn"><button data-a="csv">Export audit CSV</button> <button class="bad" data-a="rst">Reset game</button> <a href="#screen" target="_blank"><button>Open projector screen</button></a></div>`}
+function screenR(){let T=P.teams;if(!T)return A.innerHTML=hdr()+'<h1 style="text-align:center">Game starting soon…</h1>';
+ let np=Math.ceil(T.length/6),p=P.turn>=0?Math.floor(P.turn/6):pg%np,ids=T.map((_,x)=>x).slice(p*6,p*6+6);
+ A.innerHTML=hdr()+offOv()+`<div class="sl"><div class="sg">${ids.map(x=>`<div class="tc ${P.turn==x?'act':''}"><h3>${T[x]}<small>${st(x)}</small></h3>${cs(x)}</div>`).join('')}</div><div style="padding:8px"><h3>${P.turn>=0?T[P.turn]:'Prizes'}</h3>${lad(P.turn)}${np>1?`<p>Page ${p+1}/${np}</p>`:''}</div></div>`}
+function teamR(){let T=P.teams;
+ if(!T||me===undefined||!T[me])return A.innerHTML=hdr()+(T?`<div class="pn"><h2>Select your team</h2><select onchange="sessionStorage.me=this.value;me=+this.value;render()"><option>--</option>${T.map((t,i)=>`<option value="${i}">${t}</option>`)}</select></div>`:'<div class="pn">Waiting for the host to start…</div>');
+ let k=P.round+'-'+P.turn;if(k!=key){key=k;sel=[]}
+ let s=(P.sub||{})[me]||{},myT=P.turn==me&&(P.dealt||{})[me]===undefined,pick=P.phase=='pick'&&myT&&(P.mine||{})[me]===undefined,edit=P.phase=='play'&&myT&&(!s.st||s.st=='returned');
+ let msg=pick?'🎯 Your turn! Tap a suitcase to keep as yours.':edit?`Pick ${P.k} suitcases to open (${sel.length} chosen)${s.st=='returned'?' · host returned your choice, edit and resubmit':''}`:s.st=='submitted'?'⏳ Waiting for host approval…':s.st=='approved'?'✅ Approved — watch the host open them!':myT?'Waiting…':P.turn>=0?`${T[P.turn]} is playing`:'Waiting for the host';
+ A.innerHTML=hdr()+`<div class="tv"><div class="own"><div class="tc ${myT?'act':''}"><h3>${T[me]}<small>${st(me)}</small></h3><p>${msg}</p>${cs(me,{sel:edit,a:pick?'pk':'tg'})}${edit?`<button data-a="sub">Submit</button>`:''}</div>${lad(me)}</div>
+ <div class="opp">${T.map((t,x)=>x==me?'':`<div class="tc"><h3>${t}<small>${st(x)}</small></h3>${cs(x,{mini:1})}</div>`).join('')}</div></div>
+ ${offOv()}`}
+// ---- actions ----
+const ACT={
+ login:()=>{if($('e').value.trim().toLowerCase()=='yashbangani.ai@gmail.com'&&$('pw').value=='060925'){sessionStorage.ok='1';render()}else toast('Wrong email or passcode')},
+ snd:()=>{sndOn=!sndOn;toast(sndOn?'Sound on':'Sound off')},
+ start:()=>{let t=$('tn').value.split('\n').map(s=>s.trim()).filter(Boolean),a=$('am').value.split(/[\s;]+/).map(s=>+s.replace(/,/g,'')).filter(x=>x>0),pl=$('pl').value.split(/[\s,;+]+/).filter(Boolean).map(Number),tot=pl.reduce((x,y)=>x+y,0);
+  if(t.length<4||t.length>10)return toast('Enter 4 to 10 team names');if(a.length!=11)return toast('Enter exactly 11 amounts');
+  if(!pl.length||pl.some(x=>!(x>0)||x%1))return toast('Enter suitcases per round, e.g. 3 3 2 2');if(tot>12)return toast('Total opened must be 12 or fewer (at least 1 stays closed)');
+  a.sort((x,y)=>x-y);let lay={};t.forEach((_,i)=>lay[i]=sh([...a]));xg={};
+  sec.set({lay,log:[]}).then(()=>pub.set({phase:'pick',teams:t,amts:a,plan:pl,tot,rounds:pl.length,round:0,k:0,turn:-1,mine:{},hx:{},opened:{},rv:{},sub:{},dealt:{},fin:{},banner:P.banner||''})).then(()=>lg('-','START',t.join(',')+' | '+a.join(',')+' | plan '+pl.join('/')))},
+ turn:i=>{selT=i;up({turn:i})},
+ nr:()=>{if(P.phase=='play'&&P.round>=P.rounds){if(!roundDone())return toast('Some teams have not finished the last round');if(confirm('Go to the final reveal?'))up({phase:'end',turn:-1,sub:{}});return}
+  if(P.phase=='pick'&&!P.teams.every((_,x)=>(P.hx||{})[x]))return toast('Hearts are still being added — wait a moment');
+  let k=P.plan[P.round];up({phase:'play',round:P.round+1,k,turn:-1,sub:{}});lg('-','ROUND',(P.round+1)+' open '+k)},
+ endg:()=>{if(!confirm('⚠ END THE GAME NOW?\n\nNo more rounds will be played. Teams that have not taken a deal will go straight to the final reveal using the hearts filled so far.\n\nThis cannot be undone.'))return;up({phase:'end',turn:-1,offer:DEL()});lg('-','GAME ENDED EARLY','by host at round '+P.round)},
+ pk:(i,n)=>{if(role!='team'||P.phase!='pick'||P.turn!=me||(P.mine||{})[me]!==undefined)return toast('Not your turn');up({['mine.'+me]:n});lg(P.teams[me],'PICK','suitcase '+n)},
+ tg:(i,n)=>{let s=(P.sub||{})[me]||{};if(role!='team'||P.phase!='play'||P.turn!=me||(s.st&&s.st!='returned'))return toast('Not your turn / already submitted');
+  if(((P.opened||{})[me]||{})[n]!==undefined||(P.mine||{})[me]==n)return;
+  if(sel.includes(n))sel=sel.filter(x=>x!=n);else if(sel.length<P.k)sel.push(n);render()},
+ sub:()=>{if(sel.length!=P.k)return toast('Choose exactly '+P.k+' suitcase(s)');up({['sub.'+me]:{st:'submitted',el:sel}});lg(P.teams[me],'SUBMIT','open '+sel.join('/'))},
+ ap:i=>{let s=P.sub[i];if(!confirm(`⚠ Approve ${P.teams[i]}'s selection?\n\nOpen: #${s.el.join(', #')||'none'}\n\nOnce approved, the team CANNOT change it.`))return;up({['sub.'+i+'.st']:'approved'});lg(P.teams[i],'APPROVE',s.el.join('/'))},
+ rt:i=>{up({['sub.'+i+'.st']:'returned'});lg(P.teams[i],'RETURN','')},
+ hr:(i,n)=>{let s=(P.sub||{})[i]||{},op=(P.opened||{})[i]||{};
+  if(s.st!='approved'||op[n]!==undefined||!(s.el||[]).includes(n))return toast('🔒 Not selected and approved by the team — cannot open');
+  let amt=S.lay[i][n-1];snd('drum');up({['opened.'+i+'.'+n]:amt,last:{t:i,no:n,amt,ts:Date.now()}});lg(P.teams[i],'OPEN','suitcase '+n+' = '+(amt==-1?'HEART':amt))},
+ // reveal every unopened suitcase one by one, docked suitcase last (after a Deal, or at the end of the game). Post-game reveals never change the hearts count.
+ rem:async i=>{let dl=(P.dealt||{})[i]!==undefined;if(!dl&&P.phase!='end')return;let m=(P.mine||{})[i];if(m===undefined||!(P.hx||{})[i])return toast('This team has not docked a suitcase');
+  if(((P.rv||{})[i]||{})[m]!==undefined)return toast('Already revealed');if(window.busy)return toast('Already revealing');
+  let op=(P.opened||{})[i]||{},rv=(P.rv||{})[i]||{},ns=[];for(let n=1;n<=14;n++)if(op[n]===undefined&&rv[n]===undefined&&n!=m)ns.push(n);
+  if(!confirm('Reveal '+ns.length+' unopened suitcases of '+P.teams[i]+' one by one, then the docked suitcase?'))return;window.busy=1;
+  for(const n of ns){let amt=S.lay[i][n-1];snd('drum');await wait(1200);await up({['rv.'+i+'.'+n]:amt,last:{t:i,no:n,amt,ts:Date.now(),post:1}});lg(P.teams[i],'POST REVEAL','suitcase '+n+' = '+(amt==-1?'HEART':amt));await wait(4200)}
+  let md=S.lay[i][m-1],h=hrt(i),o={['rv.'+i+'.'+m]:md,last:{t:i,no:m,amt:md,ts:Date.now(),post:1,fm:{m:md,h,d:dl?P.dealt[i]:-1}}};if(!dl)o['fin.'+i]={m:md,h,v:md*h};
+  snd('drum');await wait(1500);await up(o);lg(P.teams[i],dl?'DEAL SUITCASE':'FINAL',md+' x '+h+' hearts = '+md*h);window.busy=0},
+ // banker: average of remaining money x (1 + hearts expected still to be opened), scaled up as rounds go. Hearts already opened are NOT included.
+ sug:i=>{let l=left(i);window.off=Math.round(l.reduce((a,b)=>a+b,0)/l.length*(1+evx(i))*(.5+.4*P.round/P.rounds)/100)*100;render()},
+ offer:i=>{let v=+$('of').value;if(!(v>0))return toast('Enter an offer');up({offer:{t:i,amt:v,st:'open',ts:Date.now()}});lg(P.teams[i],'OFFER',v)},
+ clr:()=>up({offer:DEL()}),
+ deal:()=>{if(!confirm('Accept '+fmt(P.offer.amt)+' and leave the game? This is final.'))return;up({'offer.st':'deal',['dealt.'+me]:P.offer.amt});lg(P.teams[me],'DEAL',P.offer.amt)},
+ nodeal:()=>{up({'offer.st':'nodeal'});lg(P.teams[me],'NO DEAL',P.offer.amt)},
+ csv:()=>{let r=['Time,Team,Action,Detail',...(S.log||[]).map(l=>{let p=l.split('|');p[0]=new Date(+p[0]).toLocaleString();return p.map(x=>'"'+(x||'').replace(/"/g,'""')+'"').join(',')})];
+  let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.join('\n')],{type:'text/csv'}));a.download='suitcase_hearts_audit.csv';a.click()},
+ rst:()=>{if(confirm('Reset the whole game and erase all records? Export the CSV first.')){xg={};pub.set({phase:'lobby',banner:P.banner||''});sec.set({lay:{},log:[]});lob=0}}
+};
+document.onclick=e=>{ac=ac||new AudioContext();ac.resume();let x=e.target.closest('[data-a]');if(!x||!x.dataset.a)return;let d=x.dataset;(ACT[d.a]||(()=>{}))(+d.i,+d.n)};
+window.onhashchange=()=>location.reload();window.ononline=window.onoffline=render;
+pub.onSnapshot(s=>{P=s.exists?s.data():{phase:'lobby'};render()},e=>toast('Connection problem: '+e.message));
+if(role=='host')sec.onSnapshot(s=>{if(s.exists)S=s.data();render()});
+setInterval(()=>{pg++;if(role=='screen'&&P.turn<0)render()},10000);
+render();
+</script></body></html>
