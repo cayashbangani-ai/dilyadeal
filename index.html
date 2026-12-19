@@ -47,7 +47,7 @@ button{background:var(--g);color:#000;font-weight:600;cursor:pointer}button:disa
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore-compat.js"></script>
 <script>
 // ===== PASTE YOUR FIREBASE CONFIG HERE (same values as the first game) =====
-const FB={apiKey:"PASTE",authDomain:"PASTE",projectId:"PASTE",appId:"PASTE"};
+const FB={apiKey:"AIzaSyBGvhD7sWYx774cjL8cAn7K7onxO-JEEI0",authDomain:"bollywood-bazaar.firebaseapp.com",projectId:"bollywood-bazaar",appId:"1:716220195726:web:13ca6d83a2deeb9a78fadf"};
 firebase.initializeApp(FB);
 // NOTE: uses its own documents (suitcase2/...) so it never clashes with the original game
 const db=firebase.firestore(),pub=db.doc('suitcase2/pub'),sec=db.doc('suitcase2/sec'),DEL=()=>firebase.firestore.FieldValue.delete();
